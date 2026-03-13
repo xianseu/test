@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use think\console\Command;
+use think\console\input\Argument;
+use think\console\input\Option;
+use think\Console;
+
+require __DIR__ . '/vendor/autoload.php';
+
+Console::init();
