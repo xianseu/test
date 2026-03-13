@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>私域直播平台 - 企业官网</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="hero">
+        <nav class="navbar container">
+          <div class="logo">LiveBridge 私域直播</div>
+          <ul>
+            <li v-for="item in navItems" :key="item">{{ item }}</li>
+          </ul>
+          <button class="outline-btn">预约演示</button>
+        </nav>
+
+        <section class="hero-content container">
+          <p class="tag">企业增长新引擎</p>
+          <h1>{{ hero.title }}</h1>
+          <p class="subtitle">{{ hero.subtitle }}</p>
+          <div class="cta-group">
+            <button class="primary-btn">免费试用</button>
+            <button class="outline-btn">查看方案</button>
+          </div>
+          <div class="metrics">
+            <article v-for="metric in metrics" :key="metric.label">
+              <h3>{{ metric.value }}</h3>
+              <p>{{ metric.label }}</p>
+            </article>
+          </div>
+        </section>
+      </header>
+
+      <main>
+        <section class="section container">
+          <h2>核心能力</h2>
+          <div class="grid cards-3">
+            <article class="card" v-for="feature in features" :key="feature.title">
+              <h3>{{ feature.title }}</h3>
+              <p>{{ feature.desc }}</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section-alt">
+          <div class="container">
+            <h2>行业解决方案</h2>
+            <div class="grid cards-2">
+              <article class="card" v-for="solution in solutions" :key="solution.title">
+                <h3>{{ solution.title }}</h3>
+                <p>{{ solution.desc }}</p>
+                <ul>
+                  <li v-for="point in solution.points" :key="point">{{ point }}</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section container">
+          <h2>客户案例</h2>
+          <div class="grid cards-3">
+            <article class="card case" v-for="caseItem in cases" :key="caseItem.name">
+              <h3>{{ caseItem.name }}</h3>
+              <p>{{ caseItem.result }}</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section section-cta">
+          <div class="container cta-panel">
+            <h2>让每一场直播都转化为生意</h2>
+            <p>支持从引流、互动到成交、复购的全链路私域运营。</p>
+            <button class="primary-btn">立即开启企业试用</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-wrap">
+          <p>© {{ new Date().getFullYear() }} LiveBridge 私域直播平台</p>
+          <p>企业服务邮箱：sales@livebridge.example</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
